@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("portfolio-theme");
+          if (theme !== "light" && theme !== "dark") theme = "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+        var nav = performance.getEntriesByType("navigation")[0];
+        if (!nav || nav.type !== "reload") return;
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+        var top = function () { window.scrollTo(0, 0); };
+        top();
+        document.addEventListener("DOMContentLoaded", top);
+        window.addEventListener("pageshow", top);
+        window.addEventListener("load", function () {
+          top();
+          window.setTimeout(top, 0);
+        });
+      })();
+    </script>
+    <meta name="description" content="Ashraf Ayman, GIS software developer in Mansoura, Egypt. ArcGIS API for JavaScript, spatial analysis, and web GIS." />
+    <meta property="og:title" content="Ashraf Ayman | GIS Engineer" />
+    <meta property="og:description" content="GIS web maps, spatial analysis, GeoAI, and remote sensing. Portfolio of Ashraf Ayman in Mansoura, Egypt." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashraf Ayman | GIS Engineer" />
+    <meta name="twitter:description" content="GIS web maps, spatial analysis, GeoAI, and remote sensing." />
+    <meta name="twitter:image" content="images/og.png" />
+    <title>Ashraf Ayman | GIS Engineer</title>
+    <link rel="icon" href="favicon.ico" sizes="any" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/map-chrome.css" />
+    <link rel="stylesheet" href="css/journey.css" />
+    <link rel="stylesheet" href="css/splash.css" />
+    <link rel="stylesheet" href="css/knowledge.css" />
+    <link rel="stylesheet" href="css/game-map.css" />
+    <link rel="stylesheet" href="css/ask-chat.css" />
+  </head>
+  <body class="is-loading">
+    <div class="journey-loader" id="journeyLoader" role="dialog" aria-label="Intro: Ashraf Ayman, GIS Engineer">
+      <div class="intro-scene" id="introScene">
+        <svg class="intro-map" id="introMap" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g class="L1"></g>
+          <g class="L2"></g>
+          <g class="L3"></g>
+        </svg>
+        <aside class="intro-panel">
+          <header class="intro-head">
+            <div>
+              <h1 class="intro-name"><span class="intro-mk"><span>Ashraf Ayman</span></span></h1>
+              <p class="intro-role"><span class="intro-mk intro-mk-role"><span>GIS Engineer</span></span></p>
+            </div>
+            <svg class="intro-na" viewBox="0 0 60 60" aria-hidden="true">
+              <circle cx="30" cy="32" r="22"/>
+              <g class="nr"><path class="ar" d="M30 16L39 44L30 38L21 44Z"/></g>
+              <text x="30" y="7" text-anchor="middle">N</text>
+            </svg>
+          </header>
+          <ul class="intro-layers">
+            <li style="--d:1.3s">
+              <span class="intro-node"><em>4 yrs</em></span>
+              <div class="intro-tx">
+                <i>Education</i>
+                <b>Mansoura University</b>
+                <small>BSc in Geomatics (1<sup>st</sup> Honor)</small>
+              </div>
+            </li>
+            <li style="--d:1.8s">
+              <span class="intro-node"><em>2 yrs</em></span>
+              <div class="intro-tx">
+                <i>Training</i>
+                <b>Information Technology Institute (ITI)</b>
+                <b>National Telecommunication Institute (NTI)</b>
+                <b>Edge Pro for Information Systems</b>
+              </div>
+            </li>
+            <li style="--d:2.3s">
+              <span class="intro-node"><em>5 yrs</em></span>
+              <div class="intro-tx">
+                <i>Career</i>
+                <b>Gulf Terminal</b>
+                <b>AIC</b>
+                <b>Upwork</b>
+              </div>
+            </li>
+          </ul>
+        </aside>
+        <div class="intro-ft">
+          <div class="intro-prog" aria-hidden="true">
+            <div class="intro-rg">
+              <b><span id="introPct">0</span><small>%</small></b>
+            </div>
+            <div class="intro-prog-main">
+              <div class="intro-st" id="introSt">Welcome. Glad you're here</div>
+              <div class="intro-dig">
+                <svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid meet">
+                  <path class="intro-pp" pathLength="1" d="M44 120L74 40L140 24L230 50L262 110L180 138Z"/>
+                  <circle class="intro-v" style="--i:0" cx="44" cy="120" r="7"/>
+                  <circle class="intro-v" style="--i:1" cx="74" cy="40" r="7"/>
+                  <circle class="intro-v" style="--i:2" cx="140" cy="24" r="7"/>
+                  <circle class="intro-v" style="--i:3" cx="230" cy="50" r="7"/>
+                  <circle class="intro-v" style="--i:4" cx="262" cy="110" r="7"/>
+                  <circle class="intro-v" style="--i:5" cx="180" cy="138" r="7"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <button class="intro-skip" id="introSkip" type="button">Skip intro</button>
+        </div>
+      </div>
+    </div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="header-shell">
+        <div class="nav-inner">
+        <a class="logo" href="#home">
+            <span class="logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="36" height="36" focusable="false">
+                <rect width="32" height="32" rx="7" fill="currentColor" class="logo-mark-bg"/>
+                <path fill="#fff" fill-rule="evenodd" d="M16 7 24.2 25.5h-4.05l-1.3-3.9h-5.7l-1.3 3.9H7.8L16 7zm0 5.7-1.95 5.45h3.9L16 12.7z"/>
+              </svg>
+            </span>
+            <span class="logo-copy">
+              <span class="logo-name">Ashraf Ayman</span>
+              <span class="logo-role">GIS Engineer</span>
+            </span>
+          </a>
+
+        <nav class="nav-tabs" aria-label="Primary">
+          <span class="nav-track" aria-hidden="true"><span class="nav-bar"></span></span>
+          <ul class="nav-links" id="navLinks">
+            <li style="--n:0"><a href="#profile" data-section="profile"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span class="nav-label">Home</span></a></li>
+            <li style="--n:1"><a href="#map" data-section="map"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="nav-label">Map</span></a></li>
+            <li style="--n:2"><a href="#projects" data-section="projects"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nav-label">Projects</span></a></li>
+            <li style="--n:3"><a href="#experience" data-section="experience"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg><span class="nav-label">Experience</span></a></li>
+            <li style="--n:4"><a href="#contact" data-section="contact"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="nav-label">Contact</span></a></li>
+          </ul>
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="true">
+            <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3a7 7 0 0 0 11.5 11.5z"/>
+            </svg>
+          </button>
+          <a class="nav-mail is-send" id="navEmail" href="mailto:ashrafayman219@gmail.com">
+            <span class="nav-mail-label">Email</span>
+            <svg class="nav-mail-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 2L11 13"/>
+              <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+            </svg>
+          </a>
+        </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="splash" id="home" aria-label="Introduction">
+        <div class="splash-media" aria-hidden="true">
+          <canvas class="splash-network" id="splashNetwork"></canvas>
+          <div class="splash-glow"></div>
+          <div class="splash-grid"></div>
+        </div>
+        <div class="splash-veil" aria-hidden="true"></div>
+        <div class="splash-inner">
+          <h1 class="splash-title">
+            <span class="splash-line" id="splashLine"></span><span class="splash-caret" id="splashCaretA" hidden></span>
+            <br />
+            <span class="splash-highlight" id="splashHighlight"></span><span class="splash-caret" id="splashCaretB" hidden></span>
+          </h1>
+          <p class="splash-sub" id="splashSub">GIS web maps, spatial analysis, and GeoAI for complex spatial problems.</p>
+          <a class="splash-cta cta-map" id="splashCta" href="#map">Explore Map <svg class="cta-map-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></a>
+        </div>
+        <div class="splash-scroll" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+      </section>
+
+      <section class="hero" id="profile">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Mansoura, Egypt</p>
+            <h2 class="hero-name">Ashraf Ayman</h2>
+            <p class="hero-roles" id="heroRoles">GIS Engineer</p>
+          </div>
+          <div class="hero-body">
+            <p class="hero-about" id="heroAbout"></p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#map">Explore Map</a>
+              <a class="btn btn-outline" href="#projects">Featured projects</a>
+              <a class="hero-text-link" id="heroEmail" href="mailto:ashrafayman219@gmail.com">Email</a>
+            </div>
+            <dl class="hero-stats">
+              <div class="stat">
+                <dt>Experience</dt>
+                <dd>
+                  <span class="stat-num" id="statYears">-</span>
+                  <span class="stat-unit">Years</span>
+                </dd>
+              </div>
+              <div class="stat">
+                <dt>Projects completed</dt>
+                <dd>
+                  <span class="stat-num" id="statProjects">-</span>
+                </dd>
+              </div>
+              <div class="stat">
+                <dt>Countries served</dt>
+                <dd>
+                  <span class="stat-num" id="statCountries">-</span>
+                </dd>
+              </div>
+              <div class="stat">
+                <dt>Now</dt>
+                <dd id="statNow">Gulf Terminal</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="profile-wrap">
+            <img class="profile-photo" id="heroPhoto" src="images/Me.jpeg" alt="Ashraf Ayman" width="280" height="280" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section map-section" id="map">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Places</p>
+            <h2 class="section-title">Project map</h2>
+            <p class="section-sub">Every project on one map. Use the filters, country pills, or Tour to explore.</p>
+          </header>
+          <div id="map-wrap" data-map-theme="light">
+            <div id="top-bar">
+              <div id="project-pills" aria-label="Countries"></div>
+            </div>
+            <aside id="dock" aria-label="Workspace panel">
+              <div class="dock-head">
+                <div>
+                  <div class="dock-kicker">Portfolio map</div>
+                  <h2 id="dock-title">Layers</h2>
+                </div>
+                <button class="map-icon-btn" id="btn-close-dock" type="button" aria-label="Close panel">×</button>
+              </div>
+              <div class="dock-body">
+                <div class="panel active" id="panel-layers">
+                  <div class="section-label">Show on map</div>
+                  <button class="choice-btn active" type="button" data-layer="professional">
+                    <span class="choice-copy">
+                      <strong>Professional</strong>
+                      <span>Client and company work</span>
+                    </span>
+                  </button>
+                  <button class="choice-btn active" type="button" data-layer="academic">
+                    <span class="choice-copy">
+                      <strong>Academic</strong>
+                      <span>Institute projects</span>
+                    </span>
+                  </button>
+                </div>
+                <div class="panel" id="panel-locations">
+                  <div class="section-label">Locations</div>
+              <label class="visually-hidden" for="locationSearch">Search locations</label>
+                  <input id="locationSearch" type="search" placeholder="Search projects" autocomplete="off" />
+                  <ul class="location-list" id="locationList"></ul>
+                </div>
+              </div>
+            </aside>
+
+            <div id="mapView"></div>
+            <div class="map-wheel-hint" id="mapWheelHint" role="status">
+              <span class="map-wheel-mouse" aria-hidden="true"></span>
+              <span>Click the map to zoom with the mouse wheel</span>
+            </div>
+            <div id="map-pins" aria-label="Project goals"></div>
+
+            <div id="map-legend">
+              <div class="legend-title">Projects</div>
+              <div id="legendContent">
+                <div class="legend-item"><span class="legend-swatch" style="background:#3eb4c6"></span><span class="legend-text">Professional</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#c6a15a"></span><span class="legend-text">Education</span></div>
+                <div class="legend-item"><span class="legend-swatch" style="background:#1c2838"></span><span class="legend-text">Academic</span></div>
+              </div>
+            </div>
+
+            <div id="bottom-stack">
+              <div id="status-bar">
+                <div class="status-item"><span class="dot" style="background:#1A7A8C"></span><span class="k">Projects</span><span class="v" id="stat-project">0</span></div>
+                <div class="status-item"><span class="dot" style="background:#6B778C"></span><span class="k">Cursor</span><span class="v" id="stat-coords">-</span></div>
+                <div class="status-item"><span class="dot" style="background:#C45C26"></span><span class="k">Zoom</span><span class="v" id="stat-zoom">-</span></div>
+              </div>
+              <nav id="map-toolbar" aria-label="Map tools">
+                <button class="tool" type="button" id="btn-legend" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5.5" cy="6.5" r="2"/><circle cx="5.5" cy="12" r="2"/><circle cx="5.5" cy="17.5" r="2"/><path d="M10 5.5h10v2H10v-2zm0 5.5h10v2H10v-2zm0 5.5h8v2h-8v-2z"/></svg>
+                  <span>Legend</span>
+                </button>
+                <div class="tool-sep" aria-hidden="true"></div>
+                <button class="tool" id="btn-home" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.4 11.6h2.8V21h5.5v-6.4h3.6V21h5.5v-9.4h2.8L12 3z"/></svg>
+                  <span>Home</span>
+                </button>
+                <button class="tool tool-more" id="btn-zoom-in" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5z"/></svg>
+                  <span>Zoom in</span>
+                </button>
+                <button class="tool tool-more" id="btn-zoom-out" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 11h14v2H5v-2z"/></svg>
+                  <span>Zoom out</span>
+                </button>
+                <button class="tool tool-more" id="btn-fullscreen" type="button">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v2H5v5H3V3zm11 0h7v7h-2V5h-5V3zM3 14h2v5h5v2H3v-7zm16 0h2v7h-7v-2h5v-5z"/></svg>
+                  <span>Fullscreen</span>
+                </button>
+                <button class="tool" id="btn-tour" type="button" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <span id="tourLabel">Tour</span>
+                </button>
+                <div class="tool-sep" aria-hidden="true"></div>
+                <button class="tool tool-more active" id="btn-coverage" type="button" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 .01 0zM12 6a6 6 0 0 1 0 12 6 6 0 0 1 0-12z"/></svg>
+                  <span>Coverage</span>
+                </button>
+                <button class="tool tool-more active" id="btn-routes" type="button" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 16c4-8 12-8 16 0"/><circle cx="4" cy="16" r="2"/><circle cx="20" cy="16" r="2"/></svg>
+                  <span>Routes</span>
+                </button>
+                <button class="tool tool-more" id="btn-labels" type="button" aria-expanded="false" aria-pressed="false" aria-controls="labels-menu">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16v2H4V5zm0 6h12v2H4v-2zm0 6h16v2H4v-2z"/></svg>
+                  <span>Labels</span>
+                </button>
+                <button class="tool tool-more" id="btn-basemap" type="button" aria-expanded="false" aria-controls="basemap-menu">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 12 2l9 3.5V19l-9 3.5L3 19V5.5zm2 1.7v10.3l7 2.7V10L5 7.2zm9 2.8v10.2l7-2.7V7.2L14 10z"/></svg>
+                  <span>Basemap</span>
+                </button>
+                <button class="tool tool-more" id="btn-accent" type="button" title="Accent: Teal" aria-label="Map accent color, Teal">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3c-2.8 3.6-6 6.9-6 10.2A6 6 0 0 0 18 13.2C18 9.9 14.8 6.6 12 3zm0 14.5a3.5 3.5 0 0 1-3.5-3.5c0-.6.1-1.2.4-1.8.7 1.2 1.8 2.1 3.1 2.1s2.4-.9 3.1-2.1c.3.6.4 1.2.4 1.8A3.5 3.5 0 0 1 12 17.5z"/><circle cx="7.2" cy="7.2" r="1.7"/><circle cx="16.8" cy="7.5" r="1.5"/><circle cx="18.2" cy="12.2" r="1.3"/></svg>
+                  <span>Teal</span>
+                </button>
+                <button class="tool tool-more" id="btn-theme" type="button" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM1 11h3v2H1v-2zm19 0h3v2h-3v-2zM3.8 3.8l1.4-1.4 2.1 2.1-1.4 1.4L3.8 3.8zm12.9 12.9 2.1 2.1-1.4 1.4-2.1-2.1 1.4-1.4zM3.8 20.2l2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4zm12.9-12.9 2.1-2.1 1.4 1.4-2.1 2.1-1.4-1.4z"/></svg>
+                  <span>Theme</span>
+                </button>
+                <button class="tool" id="btn-more" type="button" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.2"/><rect x="14" y="4" width="6" height="6" rx="1.2"/><rect x="4" y="14" width="6" height="6" rx="1.2"/><rect x="14" y="14" width="6" height="6" rx="1.2"/></svg>
+                  <span>More</span>
+                </button>
+              </nav>
+            </div>
+
+            <div class="flyout search-flyout" id="search-menu">
+              <input type="search" id="search-input" placeholder="Project, company, or year" autocomplete="off" />
+              <div id="search-results"></div>
+            </div>
+            <div class="flyout" id="labels-menu">
+              <div class="flyout-item active" data-labels="off">Off</div>
+              <div class="flyout-item" data-labels="name">Name</div>
+            </div>
+            <div class="flyout basemap-gallery" id="basemap-menu">
+              <button type="button" class="basemap-card active" data-basemap="dark"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Dark</span></button>
+              <button type="button" class="basemap-card" data-basemap="gray"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Gray</span></button>
+              <button type="button" class="basemap-card" data-basemap="streets"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Streets</span></button>
+              <button type="button" class="basemap-card" data-basemap="topo"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Topo</span></button>
+              <button type="button" class="basemap-card" data-basemap="terrain"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Terrain</span></button>
+              <button type="button" class="basemap-card" data-basemap="satellite"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Satellite</span></button>
+              <button type="button" class="basemap-card" data-basemap="hybrid"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Hybrid</span></button>
+              <button type="button" class="basemap-card" data-basemap="oceans"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">Oceans</span></button>
+              <button type="button" class="basemap-card" data-basemap="natgeo"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">NatGeo</span></button>
+              <button type="button" class="basemap-card" data-basemap="osm"><span class="basemap-thumb" aria-hidden="true"></span><span class="basemap-name">OSM</span></button>
+            </div>
+
+            <aside id="detail-panel">
+              <div class="detail-head">
+                <div>
+                  <div class="detail-type" id="detail-type">Place</div>
+                  <h3 id="detail-title"></h3>
+                </div>
+                <button class="map-icon-btn" id="btn-close-detail" type="button" aria-label="Close">×</button>
+              </div>
+              <div class="detail-body" id="detail-body"></div>
+            </aside>
+            <button class="flow-style" id="flowStyle" type="button" aria-label="Flow line style, Comet">Style: Comet</button>
+
+            <div class="turn-prompt" id="turnPrompt" role="dialog" aria-modal="true" aria-labelledby="turnTitle">
+              <div class="turn-card">
+                <div class="turn-gfx" aria-hidden="true">
+                  <svg viewBox="52 40 136 148">
+                    <defs><clipPath id="turnScreen"><rect x="94" y="72" width="52" height="96" rx="5"/></clipPath></defs>
+                    <path class="turn-arc" pathLength="1" d="M172 66 A78 78 0 0 0 72 72" fill="none" stroke="#19c2d8" stroke-width="5" stroke-linecap="round"/>
+                    <path class="turn-arrow" d="M66 60 L70 82 L88 70 Z" fill="#19c2d8" transform="rotate(22 74.7 70.7)"/>
+                    <g class="turn-phone">
+                      <rect x="88" y="64" width="64" height="112" rx="12" fill="#1b2a33" stroke="#fff" stroke-width="3.5"/>
+                      <rect x="112" y="67" width="16" height="2" rx="1" fill="#fff" opacity=".6"/>
+                      <rect x="94" y="72" width="52" height="96" rx="5" fill="#e8eef0"/>
+                      <g clip-path="url(#turnScreen)">
+                        <path d="M94 96H146M94 120H146M94 144H146M112 72V168M130 72V168" fill="none" stroke="#cdd9dc" stroke-width="1"/>
+                        <g fill="none" stroke="#8fb0b8" stroke-width="1.2"><ellipse cx="124" cy="114" rx="30" ry="22"/><ellipse cx="124" cy="114" rx="19" ry="13"/><ellipse cx="124" cy="114" rx="8" ry="5"/></g>
+                        <path d="M94 152 C106 140 112 158 124 144 S140 134 146 138" fill="none" stroke="#5aa6d6" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M101 158 C98 138 118 142 124 124" fill="none" stroke="#1a8a9a" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+                        <circle cx="101" cy="158" r="3.4" fill="#1a8a9a" stroke="#fff" stroke-width="1.4"/>
+                        <path d="M124 124 C118 116 116 112 116 108 A8 8 0 1 1 132 108 C132 112 130 116 124 124 Z" fill="#1a6b82"/><circle cx="124" cy="108" r="3" fill="#fff"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+                <h2 id="turnTitle">Turn your phone sideways</h2>
+                <p>The map is easier to read in landscape. This works even if auto-rotate is off.</p>
+                <div class="turn-actions">
+                  <button class="turn-btn turn-btn-go" id="turnGo" type="button">Rotate for me</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <header class="section-header projects-head">
+            <div>
+              <p class="section-kicker">Selected work</p>
+              <h2 class="section-title">Featured projects</h2>
+            </div>
+          </header>
+        </div>
+        <div class="projects-stage">
+          <div class="projects-marquee" id="projectsMarquee">
+            <div class="projects-track" id="projectsGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="skill-rail" aria-label="Tools">
+        <div class="skill-rail-track">
+          <ul class="skill-rail-set">
+            <li><img src="skills/ArcGIS-Pro.png" alt="ArcGIS Pro" width="220" height="220"><span>ArcGIS Pro</span></li>
+            <li><img src="skills/ArcGIS-Enterprise.png" alt="ArcGIS Enterprise" width="220" height="220"><span>ArcGIS Enterprise</span></li>
+            <li><img src="skills/arcgis-online-banner-icon_0.png.webp" alt="ArcGIS Online" width="385" height="391"><span>ArcGIS Online</span></li>
+            <li><img src="skills/arcgis-survey123.png" alt="ArcGIS Survey123" width="512" height="512"><span>ArcGIS Survey123</span></li>
+            <li><img src="skills/QGIS_logo_new.svg.webp" alt="QGIS" width="3840" height="3840"><span>QGIS</span></li>
+            <li><img src="skills/leaflet-logo.png" alt="Leaflet" width="600" height="159"><span>Leaflet</span></li>
+            <li><img src="skills/maplibre-logo-dark-transparent-bg.png" alt="MapLibre" width="1454" height="417"><span>MapLibre</span></li>
+            <li><img src="skills/geoserver.png" alt="GeoServer" width="280" height="280"><span>GeoServer</span></li>
+            <li><img src="skills/Google_Earth_Studio.png" alt="Google Earth Studio" width="300" height="300"><span>Google Earth Studio</span></li>
+            <li><img src="skills/ffmpeg.png" alt="FFmpeg" width="2500" height="670"><span>FFmpeg</span></li>
+            <li><img src="skills/hexagon%20geospatial.png" alt="Hexagon Geospatial" width="512" height="512"><span>Hexagon Geospatial</span></li>
+            <li><img src="skills/postgis-logo.png" alt="PostGIS" width="299" height="439"><span>PostGIS</span></li>
+            <li><img src="skills/Postgresql_elephant.svg" alt="PostgreSQL" width="432" height="445"><span>PostgreSQL</span></li>
+            <li><img src="skills/Python-logo-notext.svg.webp" alt="Python" width="1280" height="1280"><span>Python</span></li>
+            <li><img src="skills/JS.webp" alt="JavaScript" width="700" height="700"><span>JavaScript</span></li>
+            <li><img src="skills/HTML5_logo.png" alt="HTML" width="3840" height="3231"><span>HTML</span></li>
+            <li><img src="skills/CSS3_logo_and_wordmark.png" alt="CSS" width="1920" height="2314"><span>CSS</span></li>
+            <li><img src="skills/git.png" alt="Git" width="280" height="280"><span>Git</span></li>
+            <li><img src="skills/GitHub_Invertocat_Logo.svg" alt="GitHub" width="240" height="240"><span>GitHub</span></li>
+            <li><img src="skills/vs%20code.png" alt="VS Code" width="1080" height="1080"><span>VS Code</span></li>
+            <li><img src="skills/cursor-ai-logo-LPdV165213.webp" alt="Cursor" width="500" height="500"><span>Cursor</span></li>
+          </ul>
+          <ul class="skill-rail-set" aria-hidden="true">
+            <li><img src="skills/ArcGIS-Pro.png" alt="" width="220" height="220"><span>ArcGIS Pro</span></li>
+            <li><img src="skills/ArcGIS-Enterprise.png" alt="" width="220" height="220"><span>ArcGIS Enterprise</span></li>
+            <li><img src="skills/arcgis-online-banner-icon_0.png.webp" alt="" width="385" height="391"><span>ArcGIS Online</span></li>
+            <li><img src="skills/arcgis-survey123.png" alt="" width="512" height="512"><span>ArcGIS Survey123</span></li>
+            <li><img src="skills/QGIS_logo_new.svg.webp" alt="" width="3840" height="3840"><span>QGIS</span></li>
+            <li><img src="skills/leaflet-logo.png" alt="" width="600" height="159"><span>Leaflet</span></li>
+            <li><img src="skills/maplibre-logo-dark-transparent-bg.png" alt="" width="1454" height="417"><span>MapLibre</span></li>
+            <li><img src="skills/geoserver.png" alt="" width="280" height="280"><span>GeoServer</span></li>
+            <li><img src="skills/Google_Earth_Studio.png" alt="" width="300" height="300"><span>Google Earth Studio</span></li>
+            <li><img src="skills/ffmpeg.png" alt="" width="2500" height="670"><span>FFmpeg</span></li>
+            <li><img src="skills/hexagon%20geospatial.png" alt="" width="512" height="512"><span>Hexagon Geospatial</span></li>
+            <li><img src="skills/postgis-logo.png" alt="" width="299" height="439"><span>PostGIS</span></li>
+            <li><img src="skills/Postgresql_elephant.svg" alt="" width="432" height="445"><span>PostgreSQL</span></li>
+            <li><img src="skills/Python-logo-notext.svg.webp" alt="" width="1280" height="1280"><span>Python</span></li>
+            <li><img src="skills/JS.webp" alt="" width="700" height="700"><span>JavaScript</span></li>
+            <li><img src="skills/HTML5_logo.png" alt="" width="3840" height="3231"><span>HTML</span></li>
+            <li><img src="skills/CSS3_logo_and_wordmark.png" alt="" width="1920" height="2314"><span>CSS</span></li>
+            <li><img src="skills/git.png" alt="" width="280" height="280"><span>Git</span></li>
+            <li><img src="skills/GitHub_Invertocat_Logo.svg" alt="" width="240" height="240"><span>GitHub</span></li>
+            <li><img src="skills/vs%20code.png" alt="" width="1080" height="1080"><span>VS Code</span></li>
+            <li><img src="skills/cursor-ai-logo-LPdV165213.webp" alt="" width="500" height="500"><span>Cursor</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="section knowledge" aria-labelledby="knowledgeTitle">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Practice</p>
+            <h2 class="section-title" id="knowledgeTitle">Knowledge tree</h2>
+            <p class="section-sub">Web maps, spatial analysis, GeoAI, remote sensing, and LiDAR.</p>
+          </header>
+          <div class="knowledge-stage">
+            <svg class="knowledge-tree knowledge-desktop" viewBox="0 68 1280 424" role="img" aria-label="Knowledge tree. Geodatabases, GeoAI, web GIS maps, Python and SQL, remote sensing, spatial analysis, LiDAR processing, and ArcGIS Enterprise."></svg>
+            <svg class="knowledge-tree knowledge-mobile" viewBox="0 0 230 500" role="img" aria-label="Knowledge tree. Geodatabases, GeoAI, web GIS maps, Python and SQL, remote sensing, spatial analysis, LiDAR processing, and ArcGIS Enterprise."></svg>
+            <figure class="geoai">
+              <svg class="geoai-scene" viewBox="168 22 470 688" role="img" aria-label="A neural network sending a location prediction onto layered map data.">
+                <g id="geo-edges"></g>
+                <g id="geo-pulses"></g>
+                <g id="geo-nodes"></g>
+                <g id="geo-links"></g>
+                <g class="layer l-bot"><g id="geo-bot"></g></g>
+                <g class="layer l-mid">
+                  <polygon points="172,533 398,421 624,533 398,645" fill="#2c3e50" fill-opacity=".08" stroke="#2c3e50" stroke-opacity=".45"/>
+                  <g id="geo-roads"></g>
+                </g>
+                <g class="layer l-top">
+                  <polygon points="172,472 398,361 624,472 398,583" fill="#8a7344" fill-opacity=".07" stroke="#8a7344" stroke-opacity=".55"/>
+                  <polygon id="geo-region" class="region" points="388,467 441,443 502,447 515,486 470,494 418,495" fill-opacity=".2"/>
+                  <g id="geo-pts"></g>
+                  <g transform="translate(460 462)">
+                    <circle id="geo-ring" r="6" fill="none" stroke="#1a7a8c" stroke-width="2" opacity="0" transform="scale(1 .5)"/>
+                    <g class="bob">
+                      <path d="M0 0C-6-10-18-20-18-32a18 18 0 1 1 36 0C18-20 6-10 0 0Z" fill="#1a7a8c"/>
+                      <circle cx="0" cy="-32" r="6" fill="#fff"/>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Background</p>
+            <h2 class="section-title">Experience and education</h2>
+          </header>
+          <div class="split-two">
+            <div>
+              <h3 class="section-kicker">Experience</h3>
+              <div class="timeline" id="workTimeline"></div>
+            </div>
+            <div>
+              <h3 class="section-kicker">Education</h3>
+              <div class="timeline" id="eduTimeline"></div>
+              <div class="doc-downloads" id="docDownloads">
+                <a class="doc-file" id="cvLink" href="files/Ashraf Ayman CV.pdf" download>
+                  <span class="doc-file-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg>
+                  </span>
+                  <span class="doc-file-copy">
+                    <span class="doc-file-title">Download CV</span>
+                    <span class="doc-file-note">Full document, PDF</span>
+                  </span>
+                </a>
+                <a class="doc-file" id="resumeLink" href="files/Ashraf Ayman resume.pdf" download>
+                  <span class="doc-file-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M7 3.5h7.2L19 8.2V20.5H7zM14 3.8V8.4h4.4"/></svg>
+                  </span>
+                  <span class="doc-file-copy">
+                    <span class="doc-file-title">One-page resume</span>
+                    <span class="doc-file-note">Short version, PDF</span>
+                  </span>
+                </a>
+                <div class="doc-sent" id="docSent" hidden>
+                  <svg class="site-sent-mark" viewBox="0 0 84 84" aria-hidden="true">
+                    <circle cx="42" cy="42" r="36" pathLength="1"/>
+                    <path d="M26 43l11 11 21-23" pathLength="1"/>
+                  </svg>
+                  <p class="doc-sent-title">Downloaded</p>
+                  <p class="doc-sent-note" id="docSentNote">Saved to your device.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-kicker">Say hello</p>
+            <h2 class="section-title">Contact and feedback</h2>
+          </header>
+          <div class="contact-grid">
+            <div class="contact-card">
+              <ul class="contact-list">
+                <li>
+                  <span>Location</span>
+                  <strong id="contactLocation">Mansoura, Dakahlia, Egypt</strong>
+                </li>
+                <li>
+                  <span>Email</span>
+                  <a id="contactEmail" href="mailto:ashrafayman219@gmail.com">ashrafayman219@gmail.com</a>
+                </li>
+                <li>
+                  <span>Current role</span>
+                  <strong id="contactRole">Senior GIS Developer at Gulf Terminal</strong>
+                </li>
+              </ul>
+              <div class="hero-actions">
+                <a class="btn btn-primary" id="contactMail" href="mailto:ashrafayman219@gmail.com">Email</a>
+                <a class="btn btn-outline btn-with-icon" id="contactLinkedin" href="https://www.linkedin.com/in/ashraf-ayman" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1-0.001-4.125 2.062 2.062 0 0 1 0.001 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg>
+                  <span>LinkedIn</span>
+                </a>
+                <a class="btn btn-outline btn-with-icon" id="contactGithub" href="https://github.com/ashrafayman219" target="_blank" rel="noopener noreferrer">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.9-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.9-1.32 2.74-1.05 2.74-1.05.56 1.4.21 2.44.1 2.7.65.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.58 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+              <p class="contact-note">References are available on request.</p>
+            </div>
+            <form class="contact-card site-feedback" id="siteFeedback" data-email="ashrafayman219@gmail.com" data-endpoint="https://script.google.com/macros/s/AKfycbyaP8DeYRdo-3CDLvhdulGw4peTW-2voR27iDYrPtHN4wXJAE3sjomUXBMw10nD-nlhjg/exec" novalidate>
+              <input class="site-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <p class="section-kicker">Private</p>
+              <h3 class="site-feedback-title">Site feedback</h3>
+              <p class="contact-note">Only I see this. It is not posted on the site. Use it for a message or an idea to improve the site.</p>
+              <label class="site-field">
+                <span>Name <em>optional</em></span>
+                <input type="text" name="name" maxlength="60" autocomplete="name">
+              </label>
+              <label class="site-field" id="siteEmailField">
+                <span>Email <em>optional</em></span>
+                <input type="email" name="email" maxlength="120" autocomplete="email" inputmode="email" aria-describedby="siteEmailStatus">
+                <p class="site-note-status" id="siteEmailStatus">Add an email if you want a reply.</p>
+              </label>
+              <fieldset class="site-field">
+                <legend>What is this?</legend>
+                <div class="site-kinds">
+                  <label><input type="radio" name="kind" value="Message" checked> Message</label>
+                  <label><input type="radio" name="kind" value="Suggestion"> Suggestion</label>
+                </div>
+              </fieldset>
+              <label class="site-field" id="siteNoteField">
+                <span>Your note</span>
+                <textarea name="note" maxlength="800" rows="4" aria-describedby="siteNoteStatus" placeholder="A message, or something the site could do better"></textarea>
+                <p class="site-note-status" id="siteNoteStatus">At least a short sentence.</p>
+              </label>
+              <button class="btn btn-primary" type="submit">Send</button>
+              <div class="site-sent" id="siteSent" hidden>
+                <svg class="site-sent-mark" viewBox="0 0 84 84" aria-hidden="true">
+                  <circle cx="42" cy="42" r="36" pathLength="1"/>
+                  <path d="M26 43l11 11 21-23" pathLength="1"/>
+                </svg>
+                <p class="site-sent-title">Sent</p>
+                <p class="contact-note">Thank you. Only I see this note.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p id="footerCopy">© 2026 Ashraf Ayman</p>
+      </div>
+    </footer>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
+      <div class="mobile-nav-items">
+        <a href="#profile" class="mobile-nav-item" data-section="profile" style="--d: 50ms">
+          <span class="mobile-nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.2V21h6v-7h6v7h6V10.2L12 3z"/></svg>
+          </span>
+          <span class="mobile-nav-label">Home</span>
+        </a>
+        <a href="#map" class="mobile-nav-item" data-section="map" style="--d: 90ms">
+          <span class="mobile-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>
+          </span>
+          <span class="mobile-nav-label">Map</span>
+        </a>
+        <a href="#projects" class="mobile-nav-item" data-section="projects" style="--d: 130ms">
+          <span class="mobile-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="13" width="7" height="7" rx="1"/><rect x="14" y="13" width="7" height="7" rx="1"/></svg>
+          </span>
+          <span class="mobile-nav-label">Featured projects</span>
+        </a>
+        <a href="#experience" class="mobile-nav-item" data-section="experience" style="--d: 170ms">
+          <span class="mobile-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-10 0h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/></svg>
+          </span>
+          <span class="mobile-nav-label">Experience</span>
+        </a>
+        <a href="#contact" class="mobile-nav-item" data-section="contact" style="--d: 250ms">
+          <span class="mobile-nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z"/><path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6"/></svg>
+          </span>
+          <span class="mobile-nav-label">Contact</span>
+        </a>
+      </div>
+      <button class="mobile-nav-plus" id="mobileNavToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+      </button>
+    </nav>
+
+    <svg id="liquid-glass-svg" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="glass-distortion" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.008" numOctaves="2" seed="92" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="1.2" result="blurred" />
+          <feDisplacementMap in="SourceGraphic" in2="blurred" scale="24" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="modal all-modal" id="projectsAllModal" role="dialog" aria-modal="true" aria-labelledby="projectsAllTitle" hidden>
+      <div class="modal-backdrop" data-close-all></div>
+      <div class="modal-panel all-panel">
+        <div class="modal-head">
+          <div class="modal-head-copy">
+            <h2 id="projectsAllTitle">All projects</h2>
+            <p class="project-meta" id="projectsAllCount"></p>
+          </div>
+          <button class="modal-close" type="button" data-close-all><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg><span>Back</span></button>
+        </div>
+        <div class="all-chips" id="projectsAllChips" role="group" aria-label="Filter projects"></div>
+        <div class="all-grid" id="projectsAllGrid"></div>
+      </div>
+    </div>
+
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-panel">
+        <div class="sheet-grab" id="projectGrab" aria-hidden="true"></div>
+        <div class="sheet">
+          <section class="sheet-media" aria-label="Project images">
+            <div class="sheet-stage" id="sheetStage">
+              <div class="sheet-track" id="sheetTrack"></div>
+              <button class="sheet-nav prev" type="button" data-gallery-step="-1" aria-label="Previous image">‹</button>
+              <button class="sheet-nav next" type="button" data-gallery-step="1" aria-label="Next image">›</button>
+              <p class="sheet-count" id="galleryCount"></p>
+              <button class="sheet-zoom" id="sheetZoom" type="button">Enlarge</button>
+            </div>
+            <div class="sheet-thumbs" id="sheetThumbs"></div>
+          </section>
+          <section class="sheet-info">
+            <header class="sheet-head">
+              <p class="sheet-kicker" id="modalKicker"></p>
+              <h2 id="modalTitle"></h2>
+              <ul class="sheet-meta" id="modalMeta"></ul>
+            </header>
+            <div class="sheet-prog" aria-hidden="true"><i id="sheetProg"></i></div>
+            <div class="sheet-scroll" id="modalBody"></div>
+            <footer class="sheet-foot">
+              <button type="button" id="projectPrev">Previous</button>
+              <span id="projectPos"></span>
+              <button class="pri" type="button" id="projectNext">Next project</button>
+            </footer>
+          </section>
+        </div>
+        <button class="sheet-x" type="button" data-close-modal aria-label="Close project">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="rg" cx="12" cy="12" r="11.2" pathLength="60"/><path class="cr" d="M8.2 8.2l7.6 7.6M15.8 8.2l-7.6 7.6"/></svg>
+          <kbd>Esc</kbd>
+        </button>
+      </div>
+      <div class="sheet-lb" id="sheetLb" hidden>
+        <img id="sheetLbImg" alt="">
+        <button type="button" id="sheetLbClose">Close</button>
+      </div>
+    </div>
+
+    <aside class="gm" id="gm" data-open="false" data-stop="profile" aria-label="Portfolio map">
+      <div class="gm-head">
+        <div class="gm-title">Portfolio map<small id="gm-where">You are in Home</small></div>
+        <button class="gm-close" id="gm-close" type="button" aria-label="Shrink map">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="gm-stage" id="gm-stage" role="button" tabindex="0" aria-label="Enlarge map">
+        <svg class="gm-svg" viewBox="0 0 300 300" id="gm-svg" aria-hidden="true">
+          <rect class="sea" width="300" height="300"/>
+          <path class="water-wave" d="M10 20q12-8 24 0t24 0"/>
+          <path class="water-wave" d="M230 282q12-8 24 0t24 0"/>
+          <path class="water-wave" d="M14 270q12-8 24 0t24 0"/>
+          <path class="land" d="M40 250C20 200 40 140 70 100 90 60 150 40 200 50c50 10 90 50 88 110-2 50-30 100-90 110-60 10-130 10-158-20z"/>
+          <path class="contour" d="M70 220C58 190 70 150 92 125c20-25 70-35 110-20 40 15 62 50 56 90-6 36-40 60-90 62-40 2-86-8-98-37z"/>
+          <path class="contour" d="M105 200c-8-20 4-45 30-55 28-10 62 0 74 28 10 24-10 44-44 46-34 2-52-4-60-19z"/>
+          <g class="trees">
+            <circle class="tree" cx="40" cy="190" r="6"/><circle class="tree" cx="50" cy="205" r="4"/>
+            <circle class="tree" cx="140" cy="250" r="6"/><circle class="tree" cx="155" cy="258" r="4"/>
+            <circle class="tree" cx="252" cy="130" r="5"/><circle class="tree" cx="150" cy="70" r="5"/>
+            <circle class="tree" cx="268" cy="250" r="4"/>
+          </g>
+          <g id="gm-grid" class="grid"></g>
+          <g class="ov on" id="gm-ov-hydro"><path class="river" d="M150 66C138 96 170 118 150 150S132 190 150 214S142 246 152 266"/></g>
+          <g class="ov on" id="gm-ov-land"><path class="lu1" d="M190 196l32-12 22 26-26 26-34-14z"/><path class="lu2" d="M70 168l28-8 12 26-22 18-22-12z"/><path class="lu3" d="M120 60l34-6 8 20-30 12z"/></g>
+          <g class="ov on" id="gm-ov-urban"><circle class="urb" cx="236" cy="112" r="11"/><circle class="urb" cx="104" cy="214" r="14"/><circle class="urb" cx="196" cy="236" r="8"/></g>
+          <path id="gm-road" class="road" d="M62 236C58 195 66 160 92 140C118 120 150 150 178 168C206 186 240 140 214 80C200 50 270 110 262 160C256 190 262 205 244 214"/>
+          <path id="gm-trail" class="trail" d="M62 236C58 195 66 160 92 140C118 120 150 150 178 168C206 186 240 140 214 80C200 50 270 110 262 160C256 190 262 205 244 214"/>
+          <g id="gm-nodes"></g>
+          <g id="gm-hero" class="hero">
+            <ellipse class="shadow" cx="0" cy="1" rx="19" ry="4.5"/>
+            <defs>
+              <radialGradient id="gm-skin" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fde2c6"/><stop offset="1" stop-color="#eeb386"/></radialGradient>
+              <linearGradient id="gm-hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d573c"/><stop offset="1" stop-color="#5e3624"/></linearGradient>
+              <linearGradient id="gm-shirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8c95a"/><stop offset="1" stop-color="#e2a52e"/></linearGradient>
+              <linearGradient id="gm-shorts" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb8ad"/><stop offset="1" stop-color="#3f8d84"/></linearGradient>
+              <linearGradient id="gm-shoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0626b"/><stop offset="1" stop-color="#cf3f4c"/></linearGradient>
+            </defs>
+            <g class="pin"><path class="pinfill ln" d="M0 -131c-6 0-9 4.5-9 8.5c0 5 9 12 9 12s9-7 9-12c0-4-3-8.5-9-8.5z"/><circle cx="0" cy="-123" r="3" fill="#fff"/></g>
+            <g class="bob" id="gm-boy">
+              <g id="gm-leg-l"><rect class="skin ln" x="-11" y="-24" width="7.5" height="15" rx="3.5"/><path d="M-10 -22q1.5 7 0 13" fill="none" stroke="#d8996c" stroke-width="1.4" stroke-linecap="round" opacity=".6"/><rect class="ln" x="-11" y="-11" width="7.5" height="5" fill="#fff"/><path class="shoe ln" d="M-12.5 -7h9.5q3 0 4 3v1.5q0 2.5-2.5 2.5h-9.5q-2 0-2-2.2z"/><path d="M-10 -4.5q4-3 9 0M-8 -6.5l3 1.5M-5 -7l2 1.8" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/><rect class="ln" x="-13" y="-2.4" width="15.5" height="2.4" rx="1.2" fill="#fff"/></g>
+              <g id="gm-leg-r"><rect class="skin ln" x="3.5" y="-24" width="7.5" height="15" rx="3.5"/><path d="M10 -22q-1.5 7 0 13" fill="none" stroke="#d8996c" stroke-width="1.4" stroke-linecap="round" opacity=".6"/><rect class="ln" x="3.5" y="-11" width="7.5" height="5" fill="#fff"/><path class="shoe ln" d="M12.5 -7h-9.5q-3 0-4 3v1.5q0 2.5 2.5 2.5h9.5q2 0 2-2.2z"/><path d="M10 -4.5q-4-3-9 0M8 -6.5l-3 1.5M5 -7l-2 1.8" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".7"/><rect class="ln" x="-2.5" y="-2.4" width="15.5" height="2.4" rx="1.2" fill="#fff"/></g>
+              <path class="shorts ln" d="M-16 -38h32l1.5 17h-15l-2.5-6l-2.5 6h-15z"/>
+              <path d="M-17.5 -21h15M2.5 -21h15" stroke="#9adcd2" stroke-width="2.6"/>
+              <path d="M-16 -38h32l.4 3q-16 3.5-32.8 0z" fill="#2f6e66" opacity=".4"/>
+              <path d="M-14 -37q1 6 7 6M14 -37q-1 6-7 6" fill="none" stroke="#2f6e66" stroke-width="1.2" stroke-linecap="round"/>
+              <rect class="skin ln" x="-5" y="-64" width="10" height="9" rx="3"/>
+              <path class="shirt ln" d="M-14 -58q14-5 28 0l2 22q-16 3-32 0z"/>
+              <path d="M6 -57q8 1 10 21q-5 1.5-9 1.5q2-10-1-22z" fill="#c78f1f" opacity=".35"/>
+              <path d="M-11 -55q-1 7 0 13" fill="none" stroke="#fff3b8" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+              <path d="M0 -51c-2.5 0-3.5 2-3.5 3.5c0 2 3.5 5 3.5 5s3.5-3 3.5-5c0-1.5-1-3.5-3.5-3.5z" fill="#e0505a"/><circle cx="0" cy="-47.5" r="1.2" fill="#fff"/>
+              <path d="M-6 -50q-2 5 0 11M7 -52q3 6 1 12" fill="none" stroke="#c78f1f" stroke-width="1.2" stroke-linecap="round" opacity=".6"/>
+              <path d="M-7 -59q7 7 14 0" fill="none" stroke="#e0505a" stroke-width="3" stroke-linecap="round"/>
+              <g id="gm-arm-l"><rect class="skin ln" x="-24" y="-47" width="7.5" height="19" rx="3.7"/><ellipse class="skin ln" cx="-20.3" cy="-27" rx="4.2" ry="4.6"/><path class="shirt ln" d="M-14 -58q-9-1-11 5l-1 9l10 3z"/><path d="M-26 -44l10 3" stroke="#e0505a" stroke-width="2.6" stroke-linecap="round"/></g>
+              <g id="gm-arm-r"><rect class="skin ln" x="16.5" y="-47" width="7.5" height="19" rx="3.7"/><ellipse class="skin ln" cx="20.3" cy="-27" rx="4.2" ry="4.6"/><path class="shirt ln" d="M14 -58q9-1 11 5l1 9l-10 3z"/><path d="M26 -44l-10 3" stroke="#e0505a" stroke-width="2.6" stroke-linecap="round"/></g>
+              <ellipse class="skin ln" cx="-19.5" cy="-78" rx="4.5" ry="5.5"/><ellipse class="skin ln" cx="19.5" cy="-78" rx="4.5" ry="5.5"/>
+              <ellipse class="skin ln" cx="0" cy="-80" rx="19.5" ry="19"/>
+              <ellipse class="ln" style="stroke-width:1;stroke:#7a4a33" cx="-8.5" cy="-78" rx="6.2" ry="6.8" fill="#fff"/><ellipse class="ln" style="stroke-width:1;stroke:#7a4a33" cx="8.5" cy="-78" rx="6.2" ry="6.8" fill="#fff"/>
+              <circle cx="-8" cy="-77.5" r="4.4" fill="#6b3f2a"/><circle cx="8" cy="-77.5" r="4.4" fill="#6b3f2a"/>
+              <circle cx="-8" cy="-77.5" r="2.2" fill="#2a160f"/><circle cx="8" cy="-77.5" r="2.2" fill="#2a160f"/>
+              <circle cx="-9.8" cy="-79.5" r="1.5" fill="#fff"/><circle cx="6.2" cy="-79.5" r="1.5" fill="#fff"/><circle cx="-6.3" cy="-75.5" r=".8" fill="#fff"/><circle cx="9.7" cy="-75.5" r=".8" fill="#fff"/>
+              <path d="M-14.7 -79q6.2-7.5 12.4 0M2.3 -79q6.2-7.5 12.4 0" fill="none" stroke="#2a160f" stroke-width="1.1" stroke-linecap="round"/>
+              <ellipse cx="-13.5" cy="-68.5" rx="4.2" ry="2.8" fill="#e8908c" opacity=".55"/><ellipse cx="13.5" cy="-68.5" rx="4.2" ry="2.8" fill="#e8908c" opacity=".55"/>
+              <path d="M-1.8 -71q1.8 1.8 3.6 0" fill="none" stroke="#c98a63" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M-5 -65q5 4.5 10 0" fill="none" stroke="#6b2f2a" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M-14 -87q5-3 11-1M3 -88q6-2 11 1" fill="none" stroke="#5e3624" stroke-width="2" stroke-linecap="round"/>
+              <path class="hair ln" d="M-20 -78C-23 -97 -8 -105 3 -102C14 -104 24 -93 20 -78C19 -84 15 -90 11 -91C7 -87 2 -84 -3 -83C-6 -86 -9 -90 -11 -92C-15 -90 -18 -85 -20 -78z"/>
+              <path class="hair ln" d="M2 -101q-1-7 7-9q-2 3-1 5q4-4 9-3q-5 2-6 6z"/>
+            </g>
+          </g>
+        </svg>
+        <svg class="gm-north" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><text x="20" y="13">N</text><path class="na" d="M20 16l5 15-5-3-5 3z"/></svg>
+        <div class="gm-scale" aria-hidden="true"><b id="gm-scale-label">22 km</b><i></i></div>
+        <span class="gm-coords" id="gm-coords" aria-live="off"></span>
+      </div>
+      <p class="gm-hint">Tap a place to travel there. Arrow keys also work. Escape shrinks the map.</p>
+    </aside>
+
+    <div class="turn-land" id="turnLand" hidden>
+      <button class="turn-back" id="turnBack" type="button">Back to portrait</button>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/map-ui.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/journey.js"></script>
+    <script src="js/splash.js"></script>
+    <script src="js/splash-network.js"></script>
+    <script src="js/knowledge.js"></script>
+    <script src="js/geoai.js"></script>
+    <script src="js/game-map.js"></script>
+    <script src="js/ask-chat.js"></script>
+  </body>
+</html>
