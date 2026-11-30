@@ -6,14 +6,14 @@
 
   const MapUI = {
     state: {
-      theme: "light",
+      theme: "glass",
       legendOn: false,
       dockOpen: false,
       dockPanel: "layers",
       labelMode: "off",
       coverageOn: true,
       routesOn: true,
-      prefsVersion: 3
+      prefsVersion: 4
     },
 
     dockTitles: {
@@ -29,7 +29,7 @@
 
     loadPrefs() {
       const prefs = {
-        theme: "light",
+        theme: "glass",
         legendOn: false,
         legendExplicit: false,
         dockOpen: false,
@@ -37,7 +37,7 @@
         labelMode: "off",
         coverageOn: true,
         routesOn: true,
-        prefsVersion: 3
+        prefsVersion: 4
       };
       let savedVersion = 0;
       try {
@@ -50,29 +50,31 @@
       } catch (err) {
         /* ignore */
       }
-      if (savedVersion !== 3) {
+      if (savedVersion < 3) {
         prefs.labelMode = "off";
         prefs.prefsVersion = 3;
         if (savedVersion !== 2) {
-          prefs.theme = "light";
           prefs.legendOn = false;
           prefs.legendExplicit = false;
           prefs.coverageOn = true;
           prefs.routesOn = true;
         }
-      } else if (!prefs.legendExplicit) {
+      } else if (savedVersion === 3 && !prefs.legendExplicit) {
         prefs.legendOn = false;
       }
-      if (savedVersion === 2 || savedVersion === 3) {
+      if (savedVersion >= 4) {
         try {
           const theme = localStorage.getItem(THEME_KEY);
           if (theme === "glass" || theme === "light") prefs.theme = theme;
         } catch (err) {
           /* ignore */
         }
+      } else {
+        prefs.theme = "glass";
+        prefs.prefsVersion = 4;
       }
       this.state = prefs;
-      if (savedVersion !== 3) this.savePrefs();
+      if (savedVersion < 4) this.savePrefs();
       return prefs;
     },
 
@@ -90,7 +92,7 @@
             labelMode: this.state.labelMode || "off",
             coverageOn: !!this.state.coverageOn,
             routesOn: !!this.state.routesOn,
-            prefsVersion: this.state.prefsVersion || 3
+            prefsVersion: this.state.prefsVersion || 4
           })
         );
       } catch (err) {
@@ -103,7 +105,7 @@
     },
 
     applyTheme(theme, persist) {
-      const next = theme === "glass" ? "glass" : "light";
+      const next = theme === "light" ? "light" : "glass";
       const wrap = this.wrap();
       if (wrap) wrap.setAttribute("data-map-theme", next);
       const btn = document.getElementById("btn-theme");
@@ -387,7 +389,7 @@
 
     init() {
       this.loadPrefs();
-      this.applyTheme(this.state.theme || "light", false);
+      this.applyTheme(this.state.theme || "glass", false);
       this.bind();
       this.setDock(this.state.dockPanel || "layers", false);
       this.setLegend(!!this.state.legendOn);
