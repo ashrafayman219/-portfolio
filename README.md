@@ -10,4 +10,4 @@ Open `index.html` in a browser. The map loads tiles and the font from the intern
 
 ## Reuse
 
-This site is not licensed for reuse. You can look through the code. Please do not copy the design, text, or project images for another site.
+This site is not licensed for reuse. You can look through the code. Please do not copy the same exactly design, text, or project images for another site.
