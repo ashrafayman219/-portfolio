@@ -202,7 +202,7 @@
       projectId: project.id,
         name: project.title,
       mapLabel: project.mapLabel || project.title,
-        subtitle: project.company,
+        subtitle: project.subtitle || "",
       category: project.category || "professional",
         period: String(project.year),
       country: (project.location && project.location.country) || "Unknown",

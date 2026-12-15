@@ -1107,7 +1107,7 @@
       if (title) title.textContent = project.title;
       if (kicker) kicker.textContent = category;
       if (meta) {
-        const bits = [project.company, project.location && project.location.name, project.subtitle].filter(Boolean);
+        const bits = [project.location && project.location.name, project.subtitle].filter(Boolean);
         meta.innerHTML = bits.map((bit) => `<li>${escapeHtml(bit)}</li>`).join("");
       }
       if (pos) pos.textContent = "Project " + (index + 1) + " of " + list.length;
