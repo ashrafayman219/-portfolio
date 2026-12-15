@@ -261,6 +261,228 @@
   ],
   "projects": [
     {
+      "id": "geoai-railcar-detection",
+      "title": "GeoAI Railcar Detection",
+      "subtitle": "Aerial imagery, Omaha, Nebraska",
+      "category": "professional",
+      "year": "2026",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "Esri GeoAI on aerial imagery to detect and outline railcars across the rail yards of Omaha, Nebraska, with every detection mapped as a polygon along the rail network.",
+      "longDescription": "I used Esri GeoAI on aerial imagery to detect and outline railcars across the rail yards of Omaha, Nebraska. Every detection is a polygon along the rail network, from the yard itself out across the city rail lines.",
+      "technologies": [
+        "Esri GeoAI",
+        "ArcGIS Pro",
+        "Aerial imagery",
+        "Deep learning"
+      ],
+      "features": [
+        "Railcars detected on aerial imagery",
+        "Each detection stored as a polygon",
+        "Detections drawn along the city rail network",
+        "Yard-level view of the outlined railcars"
+      ],
+      "images": [
+        "images/GeoAI_RailCars Detection in Nebraska.png",
+        "images/GeoAI_RailCars Detection in Nebraska02.png",
+        "images/GeoAI_RailCars Detection in Nebraska03.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "GeoAI",
+        "Railcars",
+        "Aerial imagery",
+        "ArcGIS Pro"
+      ],
+      "filters": ["ArcGIS"],
+      "location": {
+        "latitude": 41.2565,
+        "longitude": -95.9345,
+        "name": "Omaha, Nebraska",
+        "country": "United States"
+      },
+      "mapLabel": "Railcars"
+    },
+    {
+      "id": "operations-dashboards",
+      "title": "Operations Dashboards",
+      "subtitle": "Maps, charts, and live status",
+      "category": "professional",
+      "year": "2026",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "Operations dashboards for 56 engineering projects in South Florida, snowplow progress in a Utah city, a United States crime index, and an admin dashboard.",
+      "longDescription": "I built operations dashboards that put the map next to the numbers. One covers 56 engineering projects in South Florida. Another tracks snowplow progress on city streets in Utah, with vehicle speed and street status. A third maps a crime index across the United States. A fourth is an admin dashboard with revenue, campaigns, and a world map.",
+      "technologies": [
+        "ArcGIS Dashboards",
+        "Operations dashboard",
+        "Web mapping"
+      ],
+      "features": [
+        "Engineering project status for South Florida",
+        "Snowplow routes, street status, and vehicle speed in a Utah city",
+        "Crime index across the United States",
+        "Admin dashboard with charts and a world map"
+      ],
+      "images": [
+        "images/dash.png",
+        "images/FGC-WPB.png",
+        "images/dash01.webp",
+        "images/dash03.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Dashboards",
+        "Operations",
+        "ArcGIS"
+      ],
+      "filters": ["ArcGIS"],
+      "location": {
+        "latitude": 39.8,
+        "longitude": -98.6,
+        "name": "United States",
+        "country": "United States"
+      },
+      "mapLabel": "Dashboards"
+    },
+    {
+      "id": "pole-detection-360",
+      "title": "360 Pole Detection",
+      "subtitle": "YOLO on panoramic street imagery",
+      "category": "professional",
+      "year": "2026",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": false,
+      "description": "Trained a YOLO deep learning model in ArcGIS Pro to detect utility poles in panoramic 360 street imagery, fixed the training dataset format so ArcGIS Pro could read it, and extracted pole XY coordinates as GIS points.",
+      "longDescription": "I trained a YOLO deep learning model in ArcGIS Pro to detect utility poles in panoramic 360 street imagery. The training dataset was in a format ArcGIS Pro could not read, so I fixed that first. After detection, I extracted each pole's XY coordinates and saved them as GIS points, then checked the points on the map and in the ArcGIS Online image viewer.",
+      "technologies": [
+        "YOLO",
+        "ArcGIS Pro",
+        "360 imagery",
+        "Deep learning"
+      ],
+      "features": [
+        "YOLO model trained on panoramic 360 street images",
+        "Training dataset converted so ArcGIS Pro could read it",
+        "Utility poles detected with bounding boxes",
+        "Pole XY coordinates extracted as GIS points",
+        "Detections reviewed in ArcGIS Pro and ArcGIS Online"
+      ],
+      "images": [
+        "images/360Project_image03.jpg",
+        "images/360Project_image02.jpg",
+        "images/360Project_image.png",
+        "images/360Project_image01.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "YOLO",
+        "360 imagery",
+        "Utility poles",
+        "ArcGIS Pro"
+      ],
+      "filters": ["ArcGIS"],
+      "mapLabel": "Pole detection"
+    },
+    {
+      "id": "licensed-care-drive-time",
+      "title": "Drive-Time Access to Licensed Care",
+      "subtitle": "Oceanside, California",
+      "category": "professional",
+      "year": "2026",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "Closest facility analysis from each of 42 Census tracts in Oceanside, California to the nearest licensed hospital or clinic, with population density and poverty context.",
+      "longDescription": "I measured drive time from each of 42 Census tracts in Oceanside, California to the nearest licensed hospital or clinic. Forty-one tracts are within 10 minutes. One tract is about 14 minutes and 5.2 miles away, and its poverty rate is 2.2 percent. The map shows tract centers, clinics, the route to the nearest clinic, and where people live.",
+      "technologies": [
+        "ArcGIS Pro",
+        "Network Analyst",
+        "Closest facility",
+        "Census tracts"
+      ],
+      "features": [
+        "Closest licensed hospital or clinic for each of 42 Census tracts",
+        "41 tracts within a 10-minute drive",
+        "One tract about 14 minutes and 5.2 miles from care",
+        "Population and poverty shown with the drive time"
+      ],
+      "images": [
+        "images/Closest Facility within a 10-minute drive - version 03.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Network Analyst",
+        "Drive time",
+        "Healthcare access",
+        "Closest facility"
+      ],
+      "filters": ["ArcGIS"],
+      "location": {
+        "latitude": 33.1959,
+        "longitude": -117.3795,
+        "name": "Oceanside, California",
+        "country": "United States"
+      },
+      "mapLabel": "Licensed care"
+    },
+    {
+      "id": "gis-explorer-ksa",
+      "title": "GIS Explorer, KSA Showcase",
+      "subtitle": "Explore, measure, and classify",
+      "category": "professional",
+      "year": "2026",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "A web GIS to explore, measure, and classify spatial data in Saudi Arabia, with area measurement, point density, attribute tables, land-use classification, and print layouts.",
+      "longDescription": "I built a web GIS for exploring spatial data in Saudi Arabia. It measures country and region area, maps point density and point locations, opens attribute tables, classifies land use on Riyadh parcels, and prints a layout of those parcels.",
+      "technologies": [
+        "Web GIS",
+        "Spatial analysis",
+        "Land-use classification",
+        "Print layout"
+      ],
+      "features": [
+        "Country area for Saudi Arabia",
+        "Point density and point locations",
+        "Region attributes in a table",
+        "Parcel classification in Riyadh",
+        "Print layout of the Riyadh parcels"
+      ],
+      "images": [
+        "images/gis-explorer01.png",
+        "images/gis-explorer02.png",
+        "images/gis-explorer03.png",
+        "images/gis-explorer04.png",
+        "images/gis-explorer05.png",
+        "images/gis-explorer06.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Web GIS",
+        "Saudi Arabia",
+        "Classification",
+        "Print layout"
+      ],
+      "filters": ["Web maps"],
+      "location": {
+        "latitude": 24.7136,
+        "longitude": 46.6753,
+        "name": "Riyadh, Saudi Arabia",
+        "country": "Saudi Arabia"
+      },
+      "mapLabel": "GIS Explorer"
+    },
+    {
       "id": "texas-hospital-drive-time",
       "title": "Hospital Drive-Time Coverage, Texas",
       "subtitle": "30- and 60-minute service areas",
@@ -502,7 +724,161 @@
       "mapLabel": "AmeriWater"
     },
     {
+      "id": "gt-agroptics",
+      "hidden": true,
+      "title": "Agroptics Field Maps",
+      "subtitle": "Leaflet maps for satellite irrigation",
+      "category": "professional",
+      "year": "2026",
+      "company": "Gulf Terminal",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "The interactive map for Agroptics: growers draw farm fields, then view Planet, Sentinel, Landsat, and WaPOR crop and water layers inside the Gulf Terminal platform.",
+      "longDescription": "Agroptics is Gulf Terminal's satellite irrigation platform. Growers define field boundaries, send that geometry to the backend, and then read crop and water data on the same map. My main work was the map itself. I wrote the full Leaflet front end in vanilla JavaScript, with no framework, so the same map can open in add-field, edit-field, and season-detail screens. Add and edit modes cover the field lifecycle: draw a polygon, circle, or rectangle, or upload GeoJSON, KML, KMZ, or Shapefile. You can edit vertices, split a field, delete it, catch overlaps, and keep area under a limit. Display mode is read-only. It loads satellite index rasters with a color legend, plus measure, search, geolocation, and download. The dashboard map switches Planet, Sentinel, Landsat, and WaPOR, then layers such as water demand, crop vigor, fractional cover, NDVI, MSAVI, and ETc. Behind the map, I wrote the Planet satellite processing in Python, including the AWS steps. The team converted that code to .NET for production. The map still talks to the backend through init, setFeatures, and getAllFeatures so field geometry and metadata stay with the rest of the Agroptics app.",
+      "technologies": [
+        "Leaflet.js",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "Python",
+        "GeoTIFF",
+        "GeoJSON / KML / Shapefile",
+        "Planet imagery",
+        "WaPOR"
+      ],
+      "features": [
+        "Embeddable map for add, edit, and display screens",
+        "Draw polygon, circle, or rectangle field boundaries",
+        "Upload GeoJSON, KML, KMZ, or Shapefile",
+        "Edit vertices, split fields, delete, overlap checks, and an area limit",
+        "Read-only dashboards with measure, search, geolocation, and download",
+        "Planet, Sentinel, Landsat, and WaPOR sources on the season map",
+        "Satellite index overlays: water demand, crop vigor, fractional cover, NDVI, MSAVI, ETc",
+        "Category legend and date playback for index rasters",
+        "FAO WaPOR water-productivity layers in display mode",
+        "Python processing for Planet images on AWS, later converted to .NET"
+      ],
+      "images": [
+        "images/agroptics-02.png",
+        "images/agroptics-landpage.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Leaflet",
+        "Precision agriculture",
+        "Remote sensing",
+        "Field mapping"
+      ],
+      "filters": ["Web maps", "Remote sensing"],
+      "location": {
+        "latitude": 40.5853,
+        "longitude": -105.0844,
+        "name": "Colorado, USA",
+        "country": "United States"
+      },
+      "mapLabel": "Agroptics"
+    },
+    {
+      "id": "gt-cad-indoor",
+      "hidden": true,
+      "title": "CAD to Indoor Map",
+      "subtitle": "Floor plans into GeoJSON",
+      "category": "professional",
+      "year": "2026",
+      "company": "Gulf Terminal",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "The step before the indoor map. A browser tool that reads a CAD floor plan and builds the GeoJSON the map uses.",
+      "longDescription": "I built this at Gulf Terminal as the first step for the indoor map. You load a CAD drawing, then set the units, floors, layers, rooms, and places before export. Walking paths come from the pathway layer when the drawing has one. Otherwise the tool builds them. A check has to pass first: every place must be reachable. The sample plan is six floors, from the ground retail level through the penthouse, with 121 places, 470 paths, 84 doors, and 2 links between floors. You can download Indoor.geojson, copy it, or open it directly on the indoor map. The preview draws rooms, corridors, stairs, elevators, doors, and the walk paths for the floor you select.",
+      "technologies": [
+        "JavaScript",
+        "GeoJSON",
+        "CAD"
+      ],
+      "features": [
+        "Seven steps: Files, Units, Floors, Layers, Rooms, Place, and Export",
+        "Map preview of each floor next to the CAD drawing",
+        "Walking paths from the pathway layer, or built when that layer is missing",
+        "Reachability check before export",
+        "Sample plan: 6 floors, 121 places, 470 paths, 84 doors, 2 floor links",
+        "Download Indoor.geojson, copy it, or open it on the indoor map"
+      ],
+      "images": [
+        "images/CAD-Converter.png"
+      ],
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Indoor mapping",
+        "CAD",
+        "GeoJSON"
+      ],
+      "filters": ["Web maps", "Indoor"],
+      "location": {
+        "latitude": 31.469260857518687,
+        "longitude": 31.45541358624358,
+        "name": "Mansoura, Egypt",
+        "country": "Egypt"
+      },
+      "mapLabel": "CAD indoor"
+    },
+    {
+      "id": "gt-indoor-map",
+      "hidden": true,
+      "title": "Gulf Terminal Indoor Map",
+      "subtitle": "Plaza and Mall floors in the browser",
+      "category": "professional",
+      "year": "2026",
+      "company": "Gulf Terminal",
+      "status": "completed",
+      "featured": true,
+      "showOnMap": true,
+      "description": "A browser indoor map of the Plaza and Mall, with floors, rooms, shops, and pathways in 3D.",
+      "longDescription": "I built this indoor map at Gulf Terminal in 2026. It is a browser map of the Plaza and Mall: floors, rooms, shops, and pathways in 3D, with Explore, directions, and a 360 viewer. On open it uses the phone as the start when you are near the building and asks only for the destination. Routes draw above the buildings, can be replayed, and can be built by typing, tapping the map, or using your location. The phone layout is Explore, Directions, 360, and More. Labels no longer pile on top of each other. The floor plan it reads comes from the CAD to Indoor Map tool.",
+      "technologies": [
+        "JavaScript",
+        "GeoJSON",
+        "3D indoor mapping",
+        "OpenStreetMap"
+      ],
+      "features": [
+        "3D floors, rooms, shops, and pathways for the Plaza and Mall",
+        "Explore, directions, and a 360 viewer",
+        "Phone location as the start when you are near the building",
+        "Routes drawn above the buildings, with replay",
+        "Routes by typing, tapping the map, or using your location",
+        "Phone layout: Explore, Directions, 360, and More",
+        "Labels that stay apart instead of stacking"
+      ],
+      "leadMedia": "video",
+      "images": [
+        "images/indoor02.png",
+        "images/indoor03.png",
+        "images/indoor04.png"
+      ],
+      "videoUrl": "https://res.cloudinary.com/dchukc2si/video/upload/v1793535373/indoor00_gskxgv.mp4",
+      "demoUrl": null,
+      "githubUrl": null,
+      "tags": [
+        "Indoor mapping",
+        "Wayfinding",
+        "3D"
+      ],
+      "filters": ["Web maps", "Indoor"],
+      "location": {
+        "latitude": 31.481092228451526,
+        "longitude": 31.433307954632703,
+        "name": "Mansoura, Egypt",
+        "country": "Egypt"
+      },
+      "mapLabel": "Indoor"
+    },
+    {
       "id": "cop27-sharm",
+      "hidden": true,
       "title": "COP27, Sharm El-Sheikh",
       "subtitle": "Real-time green-area monitoring",
       "category": "professional",
