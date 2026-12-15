@@ -377,7 +377,9 @@
     async loadData() {
       const response = await fetch("data/projects.json");
       if (!response.ok) throw new Error("Could not load portfolio data");
-      return response.json();
+      const data = await response.json();
+      data.projects = (data.projects || []).filter((project) => !project.hidden);
+      return data;
     }
   };
 

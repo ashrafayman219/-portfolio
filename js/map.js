@@ -5,12 +5,13 @@
     "United States": "#1565A8",
     "United Kingdom": "#012169",
     Egypt: "#C45C26",
+    "Saudi Arabia": "#006C35",
     Kuwait: "#6D28D9",
     Malaysia: "#0F766E",
     Nigeria: "#008751"
   };
 
-  const COUNTRY_ORDER = ["United States", "United Kingdom", "Egypt", "Kuwait", "Malaysia", "Nigeria"];
+  const COUNTRY_ORDER = ["United States", "United Kingdom", "Malaysia", "Nigeria", "Kuwait", "Egypt", "Saudi Arabia"];
 
   const COUNTRY_ABBR = {
     "United States": "US",
@@ -196,7 +197,7 @@
 
   function collectFeatures(data, pins) {
     const colors = pins || ACCENT_PALETTES[0].pins;
-    return (data.projects || []).map((project, index) => ({
+    return (data.projects || []).filter((project) => project.location && project.location.latitude != null).map((project, index) => ({
         id: "project-" + project.id,
       projectId: project.id,
         name: project.title,
@@ -267,7 +268,7 @@
     routeCtx: null,
     routeClock: 0,
     routeMode: "comet",
-    flowStyle: "comet",
+    flowStyle: "pulse",
     tourPhase: "",
     tourDrawT: 0,
     tourDrawDur: 0,

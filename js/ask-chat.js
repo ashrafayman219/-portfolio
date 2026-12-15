@@ -116,10 +116,6 @@
       a: "At <b>Applied Innovation Center (AIC)</b> Ashraf was <b>GIS Team Lead</b> (2024, part-time/remote with MCIT). He led a large Google Earth Pro annotation project for land-use and crop classification supporting agriculture and urban mapping decisions."
     },
     {
-      k: ["cop27", "cop 27", "sharm"],
-      a: "While at Edge Pro, Ashraf contributed to a GIS and remote-sensing project presented at <b>COP27 in Sharm El-Sheikh, 2022</b>."
-    },
-    {
       k: ["skill", "skills", "tool", "tools", "software", "stack", "technology", "technologies", "tech"],
       a: "<b>Core skills</b><ul><li><b>GIS:</b> ArcGIS API for JS, ArcGIS Pro, Enterprise/Online, QGIS, Leaflet, OpenLayers, Mapbox, GeoServer, PostGIS</li><li><b>Code:</b> JavaScript, Python, SQL, HTML/CSS, Git</li><li><b>RS:</b> ERDAS Imagine, ENVI, LiDAR, Hexagon</li></ul>"
     },
@@ -137,15 +133,11 @@
     },
     {
       k: ["project", "projects", "portfolio", "work sample", "case study", "examples", "built"],
-      a: "Browse the <b>Projects</b> section and the interactive <b>Map</b> for case studies (drive-time analysis, indoor mapping, ArcGIS Server sync, map books, Google Earth Studio tours, and more)."
+      a: "Browse the <b>Projects</b> section and the interactive <b>Map</b> for case studies (drive-time analysis, GeoAI, ArcGIS Server sync, map books, and more)."
     },
     {
       k: ["map", "web map", "webmap", "interactive map", "tour"],
       a: "Open the <b>Map</b> section to explore every project by place, or use the floating portfolio mini-map. Filters, country pills, and Tour help you browse."
-    },
-    {
-      k: ["indoor", "mall", "plaza", "3d"],
-      a: "One highlight is an <b>indoor 3D plaza/mall map</b> built at Gulf Terminal - floors, shops, directions, and a 360 viewer in the browser."
     },
     {
       k: ["contact", "email", "mail", "reach", "message", "talk", "get in touch", "phone", "whatsapp"],
