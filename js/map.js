@@ -918,7 +918,7 @@
           <li>
             <button type="button" data-loc="${feature.id}">
               ${escapeHtml(feature.mapLabel)}
-              <small>${categoryLabel(feature.category)} · ${escapeHtml(feature.period)}</small>
+              <small>${categoryLabel(feature.category)}</small>
             </button>
           </li>`
         )
@@ -980,8 +980,7 @@
             feature.mapLabel.toLowerCase().includes(q) ||
             feature.subtitle.toLowerCase().includes(q) ||
             feature.category.toLowerCase().includes(q) ||
-            feature.country.toLowerCase().includes(q) ||
-            String(feature.period).toLowerCase().includes(q)
+            feature.country.toLowerCase().includes(q)
           );
         });
         this.renderList(q ? next : pool);
@@ -1972,7 +1971,7 @@
       if (this.touring || !this.group.hasLayer(marker)) reveal();
       else this.group.zoomToShowLayer(marker, reveal);
 
-      const facts = [feature.period, feature.subtitle].filter(Boolean).join(" · ");
+      const facts = [feature.subtitle].filter(Boolean).join(" · ");
       const body =
         `<div class="detail-row">
           <p class="detail-meta">${escapeHtml(facts)}</p>
